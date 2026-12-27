@@ -22,38 +22,78 @@ The final project for **ECE 2110 (Circuit Theory)** at George Washington Univers
 | **Skills** | Active filter design, op-amp circuits, analog prototyping, testing |
 | **Builds on** | Course labs on filters and op-amp circuits (Experiments 11–12) |
 
+![Finished breadboard build with both speakers and the green and red LED meters](images/breadboard-speakers.png)
+
+*The finished build: treble channel, bass channel, two 6 Ω speakers and the two LED meters.*
+
 ## How it works
 
-```
-                 ┌──► Low-pass active filter ──► Bass channel ───┐
- Audio input ────┤                                               ├──► Speaker output
-   (iPod)        └──► High-pass active filter ──► Treble channel ┘
-                                   │
-                                   └──► LED volume meters (light up with signal level)
-```
+![Block diagram of the treble and bass channels](images/block-diagram.png)
 
-- **Two channels:** the audio signal is split into a **bass** path and a **treble** path, each shaped by an **op-amp active filter**.
-- **Amplification:** op-amp stages amplify each band.
-- **LED meters:** a row of LEDs responds to the audio level, giving a live visual of the volume.
+One audio source (300 mVrms, 20 Hz–20 kHz) feeds two independent channels that share a ±12 V supply. Each channel has the same chain:
 
-## What we did
+1. **Band-pass filter:** an op-amp high-pass stage followed by an op-amp low-pass stage (LM741, unity gain).
+2. **Volume:** a 10 kΩ potentiometer.
+3. **Power amplifier:** an LM386 at gain 20 with a Zobel network.
+4. **Output capacitor** into a **6 Ω speaker**, sized for 1 W (2.45 Vrms).
+5. **LED meter:** the speaker signal goes to 5 LM741 comparators. A reference ladder (220 kΩ + 5 × 10 kΩ) sets the 5 levels from 0.44 V to 2.22 V, and the LED bar lights from the bottom up.
 
-1. **Designed** the filter and amplifier stages, with cutoff frequencies that split the audio into bass and treble.
-2. **Prototyped** the two channels and the LED meter circuit on breadboards.
-3. **Tested** each stage and then the complete system.
-4. **Presented** the working dock as the ECE 2110 final project.
+**Why two stages per channel?** The bass channel works mainly as a **low-pass**: it keeps everything below about 5 kHz, such as kick drums, bass lines and the body of vocals. Its 145 Hz high-pass only removes the deepest rumble the small speaker can't reproduce. The treble channel works mainly as a **high-pass**: it keeps everything above about 4.4 kHz, such as cymbals, hi-hats and the "s" and "t" sounds in vocals. Its 10 kHz low-pass only trims hiss at the very top. The second stage in each channel sets the other edge of its band. When a song hits a heavy beat, the red bass meter jumps; when the cymbals come in, the green treble meter does.
 
-## Photos
+| | Treble (channel 1) | Bass (channel 2) |
+|---|---|---|
+| **Assigned band** | 4.38 kHz – 10 kHz | 150 Hz – 5.13 kHz |
+| **High-pass** | 4.42 kHz (3.6 kΩ, 10 nF) | 145 Hz (110 kΩ, 10 nF) |
+| **Low-pass** | 9.95 kHz (1.6 kΩ, 10 nF) | 5.31 kHz (3 kΩ, 10 nF) |
+| **Output capacitor** | 330 µF (80 Hz corner) | 2 × 330 µF (40 Hz corner) |
+| **LED meter** | Green, U7–U11 | Red, U18–U22 |
+| **Chips** | 2 × LM741 filter, LM386, 5 × LM741 comparators | same |
 
-Build photos, the circuit schematic and the presentation slides will be added here:
+## Schematic
 
-| Circuit schematic | Breadboard build | LED meters lit | Final dock |
-|---|---|---|---|
-| *coming soon* | *coming soon* | *coming soon* | *coming soon* |
+![Complete Multisim schematic of both channels](images/schematic-multisim.png)
+
+*Complete Multisim schematic. Top: treble channel and green meter. Bottom: bass channel and red meter.*
+
+## Build and test
+
+| Breadboard build | 1 kHz test signal on the oscilloscope |
+|---|---|
+| ![Top view of the breadboard](images/breadboard-top.png) | ![Keysight oscilloscope showing a clean sine wave](images/oscilloscope-1khz.png) |
+
+Every result was checked three ways: **calculated** by hand, **simulated** in Multisim, and **measured** on the bench.
+
+### Simulation
+
+| Bass: filter output and speaker at 1 kHz | Treble: filter output and speaker |
+|---|---|
+| ![Multisim transient of the bass channel](images/transient-bass.png) | ![Multisim transient of the treble channel](images/transient-treble.png) |
+
+At 1 kHz with 300 mVrms in, the bass filter output was 292 mVrms in simulation against 291.8 mVrms calculated (+0.1 %).
+
+### Results
+
+| Quantity | Treble calc | Treble sim | Treble meas | Bass calc | Bass sim | Bass meas |
+|---|---|---|---|---|---|---|
+| Band at 0.707 of peak | 2.59 – 16.96 kHz | 2.59 – 16.94 kHz | 2.59 – 16.96 kHz | 137 Hz – 5.59 kHz | 137 Hz – 5.56 kHz | 137 Hz – ~5.1 kHz |
+| Peak filter gain | 0.692 (−3.2 dB) | 0.693 | 0.703 | 0.973 (−0.24 dB) | 0.973 | 1.003 |
+| Vout at 1 W | 2.449 Vrms | 2.445 Vrms | — | 2.449 Vrms | 2.407 Vrms | — |
+| Power gain at 1 W | 47.5 dB | 47.5 dB | — | 61.0 dB | 60.8 dB | — |
+| Volume range | up to +22.6 dB | — | −24.9 to +22.3 dB | up to +23.0 dB | — | −25.5 to +21.6 dB |
+| LED thresholds | 0.44 – 2.22 V | 0.34 – 1.87 V | 0.49 – 2.21 V | 0.44 – 2.22 V | 0.34 – 1.87 V | 0.43 – 1.91 V |
+
+At the edges of each assigned band, the measured filter output stayed within 2.3 % of the calculated value.
+
+### LED meter thresholds
+
+![Turn-on threshold of each LED level: calculated, simulated and measured](images/led-thresholds-chart.png)
+
+The speaker voltage at which each LED level turned on. The Multisim values came out 16–23 % below the hand calculation because the simulation includes the comparators loading the reference ladder. The bench values landed close to the calculation; the largest gaps were treble level 1 (+10.5 %) and bass level 5 (−14 %).
 
 ## What I learned
 
 - Turning **transfer functions and cutoff frequencies** from class into a circuit you can actually hear
+- Comparing **hand calculations, Multisim and bench measurements**, and explaining where they differ
 - Debugging an analog system **stage by stage** before connecting everything together
 - Working as a team on design decisions, the build and the final presentation
 
