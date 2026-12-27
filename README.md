@@ -13,11 +13,11 @@ By [Sam-Haendell Thosiac](https://sam-thosiac-portfolio.vercel.app/), Computer E
 
 ## Overview
 
-The final project for **ECE 2110 (Circuit Theory)** at George Washington University: design, build and present a working audio system that applies the filter and op-amp theory from the course. It was completed as a two-person team project and presented in December 2026.
+The final project for **ECE 2110 (Circuit Theory)** at George Washington University: design, build and present a working audio system that applies the filter and op-amp theory from the course. It was completed as a two-person team project with **Diego Mayor** and presented in December 2026.
 
 | At a glance | |
 |---|---|
-| **Type** | Course final project (team of 2) |
+| **Type** | Course final project (team of 2, with Diego Mayor) |
 | **Outcome** | Working two-channel amplifier with LED volume meters, presented in class |
 | **Skills** | Active filter design, op-amp circuits, analog prototyping, testing |
 | **Builds on** | Course labs on filters and op-amp circuits (Experiments 11–12) |
@@ -56,6 +56,11 @@ Build photos, the circuit schematic and the presentation slides will be added he
 - Turning **transfer functions and cutoff frequencies** from class into a circuit you can actually hear
 - Debugging an analog system **stage by stage** before connecting everything together
 - Working as a team on design decisions, the build and the final presentation
+
+## Team
+
+- **Sam-Haendell Thosiac**
+- **Diego Mayor**
 
 ## Related projects
 
