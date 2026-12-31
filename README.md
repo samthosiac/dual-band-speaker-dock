@@ -67,6 +67,14 @@ One audio source (300 mVrms, 20 Hz–20 kHz) feeds two independent channels that
 |---|---|---|
 | ![Breadboard build with both speakers and the LED meters](images/breadboard-speakers.png) | ![Top view of the breadboard](images/breadboard-top.png) | ![Keysight oscilloscope showing a clean sine wave](images/oscilloscope-1khz.png) |
 
+### Testing on the breadboard
+
+The project was tested in stages before the circuit moved into the enclosure. The clip below follows those stages in order:
+
+1. **Bass channel only (0:00–0:06):** the first time the bass channel worked, with its LED meter reacting to the music.
+2. **Bass and treble test (0:06–0:18):** both channels on the board, adjusting the volume and checking each meter.
+3. **Full music test (0:18–0:24):** both channels playing music together, with both LED meters lit.
+
 Every result was checked three ways: **calculated** by hand, **simulated** in Multisim, and **measured** on the bench.
 
 ### Simulation
