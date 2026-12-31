@@ -100,6 +100,12 @@ The speaker voltage at which each LED level turned on. The Multisim values came 
 
 The finished dock playing music, with sound:
 
+
+
+https://github.com/user-attachments/assets/bb4e49ae-ec80-4ac4-9e6f-6c7f41d97107
+
+
+
 ## What I learned
 
 - Turning **transfer functions and cutoff frequencies** from class into a circuit you can actually hear
