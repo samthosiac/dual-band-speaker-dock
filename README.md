@@ -22,9 +22,9 @@ The final project for **ECE 2110 (Circuit Theory)** at George Washington Univers
 | **Skills** | Active filter design, op-amp circuits, analog prototyping, testing |
 | **Builds on** | Course labs on filters and op-amp circuits (Experiments 11–12) |
 
-![Finished breadboard build with both speakers and the green and red LED meters](images/breadboard-speakers.png)
+![The finished dock playing music, with the green and red LED meters lit](images/dock-demo.gif)
 
-*The finished build: treble channel, bass channel, two 6 Ω speakers and the two LED meters.*
+*The finished dock: both channels playing, with the green and red LED meters.*
 
 ## How it works
 
@@ -49,6 +49,12 @@ One audio source (300 mVrms, 20 Hz–20 kHz) feeds two independent channels that
 | **LED meter** | Green, U7–U11 | Red, U18–U22 |
 | **Chips** | 2 × LM741 filter, LM386, 5 × LM741 comparators | same |
 
+## Final build
+
+![Final build in its enclosure: two speakers on top, the full circuit below](images/dock-enclosure.jpg)
+
+*Final build in its enclosure: two 6 Ω speakers on top, the full two-channel circuit below.*
+
 ## Schematic
 
 ![Complete Multisim schematic of both channels](images/schematic-multisim.png)
@@ -57,9 +63,9 @@ One audio source (300 mVrms, 20 Hz–20 kHz) feeds two independent channels that
 
 ## Build and test
 
-| Breadboard build | 1 kHz test signal on the oscilloscope |
-|---|---|
-| ![Top view of the breadboard](images/breadboard-top.png) | ![Keysight oscilloscope showing a clean sine wave](images/oscilloscope-1khz.png) |
+| Breadboard with both speakers | Breadboard build | 1 kHz test signal on the oscilloscope |
+|---|---|---|
+| ![Breadboard build with both speakers and the LED meters](images/breadboard-speakers.png) | ![Top view of the breadboard](images/breadboard-top.png) | ![Keysight oscilloscope showing a clean sine wave](images/oscilloscope-1khz.png) |
 
 Every result was checked three ways: **calculated** by hand, **simulated** in Multisim, and **measured** on the bench.
 
@@ -89,6 +95,10 @@ At the edges of each assigned band, the measured filter output stayed within 2.3
 ![Turn-on threshold of each LED level: calculated, simulated and measured](images/led-thresholds-chart.png)
 
 The speaker voltage at which each LED level turned on. The Multisim values came out 16–23 % below the hand calculation because the simulation includes the comparators loading the reference ladder. The bench values landed close to the calculation; the largest gaps were treble level 1 (+10.5 %) and bass level 5 (−14 %).
+
+## Demo
+
+The finished dock playing music, with sound:
 
 ## What I learned
 
