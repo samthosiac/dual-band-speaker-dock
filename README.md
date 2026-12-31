@@ -1,4 +1,4 @@
-# 🎵 iPod Speaker Dock: Two-Channel Amplifier with LED Volume Meters
+# 🎵 Speaker Dock: Two-Channel Amplifier with LED Volume Meters
 
 **An analog audio system for an iPod speaker dock: separate bass and treble paths built with op-amp active filters, plus LED meters that light up with the music.**
 
