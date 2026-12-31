@@ -75,6 +75,11 @@ The project was tested in stages before the circuit moved into the enclosure. Th
 2. **Bass and treble test (0:06–0:18):** both channels on the board, adjusting the volume and checking each meter.
 3. **Full music test (0:18–0:24):** both channels playing music together, with both LED meters lit.
 
+
+https://github.com/user-attachments/assets/5526c204-90b9-41e0-948a-4b7daa9773af
+
+
+
 Every result was checked three ways: **calculated** by hand, **simulated** in Multisim, and **measured** on the bench.
 
 ### Simulation
